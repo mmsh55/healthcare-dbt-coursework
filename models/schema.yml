@@ -1,0 +1,28 @@
+version: 2
+models:
+  - name: stg_patients
+    description: Карточки пациентов и признаки для семи метрик.
+    columns:
+      - name: patient_id
+        data_tests: [unique, not_null]
+  - name: stg_outcomes
+    description: Одна представленная запись о госпитализации на пациента.
+    columns:
+      - name: patient_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_patients')
+                field: patient_id
+  - name: stg_diagnoses
+    description: Диагностические записи. На пациента может приходиться несколько строк.
+    columns:
+      - name: patient_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_patients')
+                field: patient_id

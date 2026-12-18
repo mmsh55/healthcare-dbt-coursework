@@ -1,0 +1,12 @@
+healthcare:
+  target: local
+  outputs:
+    local:
+      type: postgres
+      host: "{{ env_var('DBT_HOST', 'db') }}"
+      port: "{{ env_var('DBT_PORT', '5432') | int }}"
+      user: "{{ env_var('DBT_USER', 'course') }}"
+      password: "{{ env_var('DBT_PASSWORD', 'course_local') }}"
+      dbname: healthcare
+      schema: healthcare
+      threads: 2

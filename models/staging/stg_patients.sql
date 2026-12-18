@@ -1,0 +1,17 @@
+select patient_id, age::integer as age, sex, smoking_status, alcohol_use, exercise_level,
+       dx_hypertension::integer as dx_hypertension,
+       dx_type2_diabetes::integer as dx_type2_diabetes,
+       dx_hyperlipidemia::integer as dx_hyperlipidemia,
+       dx_obesity::integer as dx_obesity,
+       dx_coronary_artery_disease::integer as dx_coronary_artery_disease,
+       dx_heart_failure::integer as dx_heart_failure,
+       dx_atrial_fibrillation::integer as dx_atrial_fibrillation,
+       dx_chronic_kidney_disease::integer as dx_chronic_kidney_disease,
+       dx_copd::integer as dx_copd,
+       dx_asthma::integer as dx_asthma,
+       dx_depression::integer as dx_depression,
+       dx_anxiety::integer as dx_anxiety,
+       dx_hypothyroidism::integer as dx_hypothyroidism,
+       dx_osteoarthritis::integer as dx_osteoarthritis,
+       dx_type1_diabetes::integer as dx_type1_diabetes
+from {{ ref('raw_patients') }}
